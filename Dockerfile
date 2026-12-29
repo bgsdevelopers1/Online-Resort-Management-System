@@ -9,10 +9,11 @@ RUN apt-get update \
     && php -r "if (!extension_loaded('curl')) { fwrite(STDERR, 'curl extension missing\n'); exit(1); }" \
     && rm -rf /var/lib/apt/lists/*
 
-# Enable Apache rewrite and headers modules and allow .htaccess overrides
-RUN a2enmod rewrite headers \
+# Enable Apache rewrite, headers, and setenvif modules; allow .htaccess overrides;
+# prevent internal container port (e.g. :10000) from leaking in redirects behind Render's HTTPS proxy.
+RUN a2enmod rewrite headers setenvif \
     && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
-    && printf "ServerName localhost\n" > /etc/apache2/conf-available/servername.conf \
+    && printf "ServerName localhost\nUseCanonicalName Off\nUseCanonicalPhysicalPort Off\nSetEnvIf X-Forwarded-Proto \"^https$\" IS_HTTPS_PROXY=1\nHeader always edit Location \"^https?://([^/:]+)(:[0-9]+)?(/.*)?$\" \"https://\$1\$3\" env=IS_HTTPS_PROXY\n" > /etc/apache2/conf-available/servername.conf \
     && a2enconf servername
 
 # Basic PHP production settings

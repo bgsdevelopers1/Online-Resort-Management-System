@@ -9,6 +9,13 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Prevent Apache mod_dir from leaking internal container port (e.g. :10000) behind HTTPS reverse proxy
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https
+    RewriteRule ^admin$ https://%{HTTP_HOST}/admin/ [R=301,L]
+
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^admin$ /admin/ [R=301,L]
+
     # Block direct HTTP access to internal directories and sensitive files
     RewriteRule ^(\.git|includes|database)(/|$) - [F,L,NC]
     RewriteRule ^(\.env(\..*)?|schema\.sql|Dockerfile|\.dockerignore|render\.yaml|README\.md|composer\.(json|lock))$ - [F,L,NC]

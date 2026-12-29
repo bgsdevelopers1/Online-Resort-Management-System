@@ -37,7 +37,7 @@
         <span class="mx-2"><a href="<?= esc(base_url . 'admin/') ?>" class="text-light" title="Admin Panel"><i class="fa fa-tachometer-alt"></i></a></span>
         <span class="mx-1"><a href="<?= esc(base_url . 'classes/Login.php?f=logout') ?>" class="text-light" title="Logout"><i class="fa fa-power-off"></i></a></span>
       <?php else: ?>
-        <a href="./admin" class="mx-2 text-light">Admin Login</a>
+        <a href="./admin/" class="mx-2 text-light">Admin Login</a>
       <?php endif; ?>
     </div>
   </div>
