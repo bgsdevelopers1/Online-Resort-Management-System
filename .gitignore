@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Top-level dependency directories only (keep assets/vendor/, admin/assets/vendor/, plugins/, etc.)
+/vendor/
+/node_modules/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

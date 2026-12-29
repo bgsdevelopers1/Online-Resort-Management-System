@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: online-resort-management-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /health.php
+    autoDeploy: true
+    envVars:
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_D1_DATABASE_ID
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
